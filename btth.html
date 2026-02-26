@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    const squad = [
+  ["Nguyen Van A", 10, "FW"],
+  ["Tran Van B", 5, "MF"],
+  ["Le Van C", 2, "DF"],
+  ["Pham Van D", 12, "FW"],
+  ["Hoang Van E", 0, "GK"],
+  ["Dang Van F", 7, "MF"],
+];
+
+
+const showList = () => {
+  let result = "=> DANH SÁCH CẦU THỦ:\n";
+  squad.forEach((player) => {
+    result += `- ${player[0]} (${player[2]}): ${player[1]} bàn thắng\n`;
+  });
+  alert(result);
+};
+
+
+const searchPlayer = (name) => {
+  const found = squad.find((player) => player[0] === name);
+  if (found) {
+    alert(`=> TÌM THẤY: ${found[0]} (${found[2]}): ${found[1]} bàn thắng`);
+  } else {
+    alert(`=> Không tìm thấy cầu thủ "${name}"`);
+  }
+};
+
+
+const filterByPosition = (position) => {
+  const result = squad.filter((player) => player[2] === position);
+  let output = `=> KẾT QUẢ LỌC vị trí ${position}:\n`;
+  if (result.length === 0) {
+    output += "Không có cầu thủ nào ở vị trí này";
+  } else {
+    result.forEach(
+      (player) => (output += `- ${player[0]} (${player[1]} bàn)\n`),
+    );
+  }
+  alert(output);
+};
+
+const totalGoals = () => {
+  const total = squad.reduce((sum, player) => sum + player[1], 0);
+  alert(`=> Tổng số bàn thắng toàn đội: ${total} bàn`);
+};
+
+
+const checkPerformance = () => {
+  const hasZero = squad.some((player) => player[1] === 0);
+  const allScored = squad.every((player) => player[1] > 0);
+  let output = "=> KẾT QUẢ KIỂM TRA:\n";
+  output += hasZero
+    ? "- Có cầu thủ chưa ghi bàn\n"
+    : "- Không có cầu thủ nào 0 bàn\n";
+  output += allScored
+    ? "- Tất cả cầu thủ đều đã ghi bàn"
+    : "- Chưa phải tất cả đều ghi bàn";
+  alert(output);
+};
+
+
+const run = () => {
+  let choice;
+
+  do {
+    choice = prompt(
+      "=== FOOTBALL ANALYTICS MENU ===\n" +
+        "1. Xem danh sách\n" +
+        "2. Tìm kiếm\n" +
+        "3. Lọc theo vị trí\n" +
+        "4. Tổng bàn thắng\n" +
+        "5. Kiểm tra hiệu suất\n" +
+        "0. Thoát",
+    );
+
+    switch (choice) {
+      case "1":
+        showList();
+        break;
+      case "2":
+        const name = prompt("Nhập tên cầu thủ cần tìm:");
+        searchPlayer(name);
+        break;
+      case "3":
+        const position = prompt("Nhập vị trí muốn lọc (FW/MF/DF/GK):");
+        filterByPosition(position);
+        break;
+      case "4":
+        totalGoals();
+        break;
+      case "5":
+        checkPerformance();
+        break;
+      case "0":
+        alert("=> Hẹn gặp lại!");
+        break;
+      default:
+        alert("=> Lựa chọn không hợp lệ!");
+    }
+  } while (choice !== "0");
+};
+
+run()
+</body>
+</html>
